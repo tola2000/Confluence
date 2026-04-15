@@ -1,0 +1,119 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Confluence: Checkout Page + Children",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-ExecutionPolicy", "Bypass",
+        "-File", "${workspaceFolder}/.confluence/Publish-Confluence.ps1",
+        "-SpaceKey", "${input:spaceKey}",
+        "-PageTitle", "${input:checkoutPageTitle}",
+        "-Action", "checkout"
+      ],
+      "group": "none",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      }
+    },
+    {
+      "label": "Confluence: Checkout (config file)",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-ExecutionPolicy", "Bypass",
+        "-File", "${workspaceFolder}/.confluence/Invoke-SpaceAction.ps1",
+        "-ConfigFile", "${file}",
+        "-Action", "checkout"
+      ],
+      "group": "none",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      }
+    },
+    {
+      "label": "Confluence: Checkin (config file)",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-ExecutionPolicy", "Bypass",
+        "-File", "${workspaceFolder}/.confluence/Invoke-SpaceAction.ps1",
+        "-ConfigFile", "${file}",
+        "-Action", "checkin"
+      ],
+      "group": "build",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      }
+    },
+    {
+      "label": "Confluence: Diff (config file)",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-ExecutionPolicy", "Bypass",
+        "-File", "${workspaceFolder}/.confluence/Invoke-SpaceAction.ps1",
+        "-ConfigFile", "${file}",
+        "-Action", "diff"
+      ],
+      "group": "none",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "focus": true
+      }
+    },
+    {
+      "label": "Confluence: Add Current File to Whitelist",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-ExecutionPolicy", "Bypass",
+        "-File", "${workspaceFolder}/.confluence/Add-ToWhitelist.ps1",
+        "-MarkdownFile", "${file}"
+      ],
+      "group": "none",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      }
+    }
+  ],
+  "inputs": [
+    {
+      "id": "spaceKey",
+      "type": "promptString",
+      "description": "Confluence space key (e.g. ENA)",
+      "default": "ENA"
+    },
+    {
+      "id": "pageTitle",
+      "type": "promptString",
+      "description": "Enter the Confluence page title"
+    },
+    {
+      "id": "checkoutPageTitle",
+      "type": "promptString",
+      "description": "Page title to checkout (with children)"
+    },
+    {
+      "id": "checkinPageTitle",
+      "type": "promptString",
+      "description": "Page title folder to check in"
+    },
+    {
+      "id": "downloadPageTitle",
+      "type": "promptString",
+      "description": "Page title to download"
+    }
+  ]
+}
